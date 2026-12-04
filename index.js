@@ -4134,6 +4134,27 @@ var MakerJs;
         }
         measure.modelPathLength = modelPathLength;
         /**
+         * Measures the length of all open paths in a model.
+         *
+         * @param modelToMeasure The model containing paths to measure.
+         * @returns Length of all open paths in the model.
+         */
+        function leadSpan(modelToMeasure) {
+            var total = 0;
+            MakerJs.model.findChains(modelToMeasure, function (chains, loose) {
+                chains.forEach(function (chain) {
+                    if (!chain.endless) {
+                        total += chain.pathLength;
+                    }
+                });
+                loose.forEach(function (walkedPath) {
+                    total += pathLength(walkedPath.pathContext);
+                });
+            }, { byLayers: false });
+            return total;
+        }
+        measure.leadSpan = leadSpan;
+        /**
          * @private
          */
         function cloneMeasure(measureToclone) {
